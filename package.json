@@ -1,0 +1,35 @@
+{
+  "name": "geogebra-narrated-app",
+  "version": "1.0.0",
+  "description": "边画边讲 · GeoGebra 桌面版（独立应用，非插件）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "test": "echo \"no automated tests\""
+  },
+  "author": "mxa-123",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.mxa.geogebra-narrated",
+    "productName": "边画边讲",
+    "files": [
+      "index.html",
+      "player.js",
+      "demo.js",
+      "main.js"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "边画边讲-安装版.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

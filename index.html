@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>边画边讲 · GeoGebra</title>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body { font-family:'Microsoft YaHei','Noto Sans SC',sans-serif; background:#010104; color:#F8F9F8; display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:0 0 auto; display:flex; align-items:center; gap:18px; padding:10px 22px;
+    background:linear-gradient(90deg,#0B1322,#0A1020); border-bottom:1px solid rgba(100,227,246,.22); }
+  header .logo { font-size:19px; font-weight:800; letter-spacing:2px; color:#64E3F6; }
+  header .logo b { color:#F8D893; }
+  header .title { font-size:14px; color:rgba(248,249,248,.62); margin-left:8px; }
+  header .spacer { flex:1; }
+  header .status { font-size:13px; padding:4px 12px; border-radius:999px; border:1px solid rgba(248,249,248,.2); color:rgba(248,249,248,.7); }
+  header .status.ok { color:#64E3F6; border-color:rgba(100,227,246,.5); }
+  header .status.run { color:#F8D893; border-color:rgba(248,216,147,.5); }
+  #stage { flex:1 1 auto; position:relative; min-height:0; }
+  #ggb-element { width:100%; height:100%; }
+  /* 字幕浮层：贴在画布底部，不遮挡代数输入 */
+  #subtitle { position:absolute; left:50%; bottom:24px; transform:translateX(-50%);
+    max-width:min(1000px,92%); padding:14px 28px; border-radius:10px;
+    background:rgba(4,8,16,.86); border:1px solid rgba(248,216,147,.4);
+    font-size:24px; line-height:1.45; text-align:center; color:#F8F9F8;
+    text-shadow:0 0 16px rgba(100,227,246,.3); opacity:0; transition:opacity .3s;
+    pointer-events:none; }
+  footer { flex:0 0 auto; background:#080E1A; border-top:1px solid rgba(100,227,246,.22);
+    padding:10px 22px 12px; }
+  .progress-track { height:4px; background:rgba(248,249,248,.12); border-radius:4px; overflow:hidden; margin-bottom:10px; }
+  .progress-bar { height:100%; width:0; background:linear-gradient(90deg,#64E3F6,#F8D893); transition:width .3s; }
+  .controls { display:flex; align-items:center; gap:10px; }
+  button { font-family:inherit; font-size:14px; color:#F8F9F8; background:#142238;
+    border:1px solid rgba(100,227,246,.35); border-radius:8px; padding:8px 20px; cursor:pointer; }
+  button:hover { background:#1B3050; border-color:#64E3F6; }
+  #btnPlay { background:#64E3F6; color:#04121A; font-weight:800; border-color:#64E3F6; min-width:88px; }
+  #btnPlay:hover { background:#9AF0FF; }
+  .meta { margin-left:auto; display:flex; align-items:center; gap:16px; font-size:13px; color:rgba(248,249,248,.55); }
+  #log { color:rgba(248,216,147,.85); }
+  .hint { font-size:12px; color:rgba(248,249,248,.4); }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">边画<b>边讲</b></div>
+  <div class="title" id="appTitle">f(x)=x²−3x · 极小值</div>
+  <div class="spacer"></div>
+  <div class="status" id="status">加载中…</div>
+</header>
+
+<div id="stage">
+  <div id="ggb-element"></div>
+  <div id="subtitle"></div>
+</div>
+
+<footer>
+  <div class="progress-track"><div class="progress-bar" id="progress"></div></div>
+  <div class="controls">
+    <button id="btnPlay">播放</button>
+    <button id="btnPrev">◀ 上一步</button>
+    <button id="btnNext">下一步 ▶</button>
+    <button id="btnStop">停止</button>
+    <div class="meta">
+      <span id="beat">0 / 0</span>
+      <span id="log"></span>
+      <span class="hint">空格 播放/暂停 · ←→ 单步</span>
+    </div>
+  </div>
+</footer>
+
+<script src="demo.js"></script>
+<script src="player.js"></script>
+<script>
+  // GeoGebra Apps API 配置：隐藏原菜单栏，保留代数输入与工具栏
+  var stage = document.getElementById('stage');
+  var params = {
+    "appName": "classic",
+    "width": Math.max(900, stage.clientWidth),
+    "height": Math.max(520, stage.clientHeight),
+    "showToolBar": true,
+    "showAlgebraInput": false,
+    "showMenuBar": false,
+    "showResetIcon": true,
+    "enableLabelDrags": false,
+    "enableShiftDragZoom": true,
+    "enableTouchUI": false,
+    "language": "zh-CN"
+  };
+  var applet = new GGBApplet(params, true);
+  window.addEventListener('load', function () { applet.inject('ggb-element'); });
+  if (window.DEMO_TITLE) document.getElementById('appTitle').textContent = window.DEMO_TITLE;
+</script>
+</body>
+</html>
