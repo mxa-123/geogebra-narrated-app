@@ -4,3 +4,4 @@ dist/
 *.7z
 _electron_screen.png
 _proc.txt
+.builder-cache/

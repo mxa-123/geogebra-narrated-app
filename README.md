@@ -2,6 +2,9 @@
 
 把 `dsh-geochat-narrated` 的 beat 编排层做成**独立应用**，不再是 DSH 插件：打开就是 GeoGebra 画布，底部一条播放控制条，AI 讲解逐句、逐笔在画布上真算出来。
 
+**GitHub**：https://github.com/mxa-123/geogebra-narrated-app
+**安装包下载**：https://github.com/mxa-123/geogebra-narrated-app/releases/tag/v1.0.0
+
 ## 安装 / 运行
 
 三种方式，任选：
