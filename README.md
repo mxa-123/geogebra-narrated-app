@@ -2,11 +2,20 @@
 
 把 `dsh-geochat-narrated` 的 beat 编排层做成**独立应用**，不再是 DSH 插件：打开就是 GeoGebra 画布，底部一条播放控制条，AI 讲解逐句、逐笔在画布上真算出来。
 
-## 运行
+## 安装 / 运行
 
-双击 `启动.bat`。自动起本地服务 + 打开无地址栏应用窗口。关闭窗口即退出。
+三种方式，任选：
 
-> 依赖本机已装 Chromium（Playwright 缓存路径见 `launcher.pyw`）。首次加载 GeoGebra 需要联网从官方 CDN 取 applet；后续由浏览器缓存。
+| 方式 | 文件 | 说明 |
+|---|---|---|
+| **安装版**（推荐） | `边画边讲-安装版.exe`（76MB） | 双击安装，开始菜单/桌面快捷方式，走标准卸载流程 |
+| **便携版** | `边画边讲-便携版.zip`（100MB） | 解压后双击 `边画边讲.exe`，不写注册表 |
+| **源码启动** | `启动.bat` | 需本机 Python + Chromium（Playwright 缓存），自动起本地服务 |
+
+首次加载 GeoGebra 需联网从官方 CDN 取 applet；之后走浏览器缓存。
+
+> 打包遇到 GitHub release 下载被墙时，用 npmmirror 镜像：
+> `ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/` + PATH 加 `node_modules/7zip-bin/win/x64`，并设 `signAndEditExecutable:false` 绕开 winCodeSign 的 macOS 符号链接权限问题。
 
 ## 演示了什么
 

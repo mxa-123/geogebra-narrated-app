@@ -25,7 +25,9 @@
     ],
     "win": {
       "target": "nsis",
-      "artifactName": "边画边讲-安装版.exe"
+      "artifactName": "边画边讲-安装版.exe",
+      "signAndEditExecutable": false,
+      "sign": null
     },
     "nsis": {
       "oneClick": false,
